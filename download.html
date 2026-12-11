@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download UpYou</title>
+
+    <script>
+        const ios = "https://apps.apple.com/gb/app/upyou-goal-tracker/id6765776521";
+        const android = "https://play.google.com/store/apps/details?id=com.veronatech.upyou";
+
+        const ua = navigator.userAgent;
+
+        const isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+            (navigator.platform === "MacIntel" &&
+             navigator.maxTouchPoints > 1);
+
+        const isAndroid = /Android/i.test(ua);
+
+        if (isIOS) {
+            window.location.replace(ios);
+        } else if (isAndroid) {
+            window.location.replace(android);
+        }
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #17191E;
+            color: #E9EAED;
+            font-family: Inter, Arial, sans-serif;
+        }
+
+        main {
+            width: 100%;
+            max-width: 480px;
+            padding: 32px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 42px;
+            margin-bottom: 32px;
+        }
+
+        h2 {
+            font-size: 30px;
+            line-height: 1.4;
+        }
+
+        .accent {
+            color: #EE5A8D;
+        }
+
+        p {
+            color: #C3C7CE;
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+
+        a {
+            display: block;
+            padding: 18px;
+            margin: 14px 0;
+            background: #1F2228;
+            border: 1px solid #EE5A8D;
+            border-radius: 12px;
+            color: #E9EAED;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        a:hover {
+            background: #C51F5D;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <h1>UpYou</h1>
+
+        <h2>
+            Your goals.<br>
+            Your progress.<br>
+            Your <span class="accent">growth.</span>
+        </h2>
+
+        <p>
+            Start tracking up to 3 goals for free.
+            Choose your app store to get started.
+        </p>
+
+        <a href="https://apps.apple.com/gb/app/upyou-goal-tracker/id6765776521">
+            Download on the App Store
+        </a>
+
+        <a href="https://play.google.com/store/apps/details?id=com.veronatech.upyou">
+            Get it on Google Play
+        </a>
+    </main>
+</body>
+</html>
