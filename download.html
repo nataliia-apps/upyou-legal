@@ -9,8 +9,13 @@
     <title>Download UpYou</title>
 
     <script>
-        const ios = "https://apps.apple.com/gb/app/upyou-goal-tracker/id6765776521";
-        const android = "https://play.google.com/store/apps/details?id=com.veronatech.upyou";
+        // Campaign: ?c=name in the address (letters, digits, _ or -), otherwise "download_page"
+        const cParam = new URLSearchParams(location.search).get("c");
+        const campaign = cParam && /^[A-Za-z0-9_-]{1,30}$/.test(cParam) ? cParam : "download_page";
+
+        const ios = "https://apps.apple.com/app/apple-store/id6765776521?pt=128850934&ct=" + campaign + "&mt=8";
+        const android = "https://play.google.com/store/apps/details?id=com.veronatech.upyou&referrer=" +
+            encodeURIComponent("utm_source=website&utm_medium=download_page&utm_campaign=" + campaign);
 
         const ua = navigator.userAgent;
 
@@ -155,14 +160,14 @@
 
         <div class="store-buttons">
 
-            <a href="https://apps.apple.com/gb/app/upyou-goal-tracker/id6765776521">
+            <a id="ios-link" href="https://apps.apple.com/app/apple-store/id6765776521?pt=128850934&amp;ct=download_page&amp;mt=8">
                 <img
                     src="./app-store.svg"
                     alt="Download on the App Store"
                 >
             </a>
 
-            <a href="https://play.google.com/store/apps/details?id=com.veronatech.upyou">
+            <a id="android-link" href="https://play.google.com/store/apps/details?id=com.veronatech.upyou&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Ddownload_page%26utm_campaign%3Ddownload_page">
                 <img
                     src="./google-play.png"
                     alt="Get it on Google Play"
@@ -171,5 +176,10 @@
 
         </div>
     </main>
+
+    <script>
+        document.getElementById("ios-link").href = ios;
+        document.getElementById("android-link").href = android;
+    </script>
 </body>
 </html>
